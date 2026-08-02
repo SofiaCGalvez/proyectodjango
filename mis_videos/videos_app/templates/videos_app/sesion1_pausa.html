@@ -1,0 +1,11 @@
+{% extends "videos_app/base.html" %}
+
+{% block title %}Sesion 1 Completada{% endblock %}
+
+{% block content %}
+<h1>Sesion 1 Completada</h1>
+<p>Captura validada para {{ nombre }} ({{ id_usuario }}).</p>
+<p>Cantidad de videos registrada: {{ cantidad }}</p>
+<p>En la rama de Sesion 2 se habilita la carga real de archivos de video.</p>
+<a href="{% url "index" %}">Volver</a>
+{% endblock %}

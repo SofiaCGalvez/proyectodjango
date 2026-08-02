@@ -1,0 +1,16 @@
+{% extends "videos_app/base.html" %}
+
+{% block title %}Confirmación{% endblock %}
+
+{% block content %}
+<h1>Confirmación</h1>
+<p>Bienvenido {{ nombre }}, tu número de nómina es {{ id_usuario }} y estás intentando subir {{ cantidad }} videos. ¿Es correcta la información?</p>
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="id_usuario" value="{{ id_usuario }}">
+    <input type="hidden" name="nombre" value="{{ nombre }}">
+    <input type="hidden" name="cantidad" value="{{ cantidad }}">
+    <button type="submit" name="respuesta" value="si">Sí</button>
+    <button type="submit" name="respuesta" value="no">No</button>
+</form>
+{% endblock %}

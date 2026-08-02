@@ -1,0 +1,42 @@
+{% extends "videos_app/base.html" %}
+{% load custom_filters %}
+
+{% block title %}Detalles de Videos{% endblock %}
+
+{% block content %}
+<h1>Detalles de Videos</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="hidden" name="id_usuario" value="{{ id_usuario }}">
+    <input type="hidden" name="nombre" value="{{ nombre }}">
+    <input type="hidden" name="cantidad" value="{{ cantidad }}">
+    {% for i in range %}
+    <h3>Video {{ forloop.counter }}</h3>
+    
+    <label>Título:</label>
+    <input type="text" name="titulo_{{ forloop.counter }}" required>
+    {% if errors|get_item:forloop.counter|get_item:'titulo' %}<div class="error">{{ errors|get_item:forloop.counter|get_item:'titulo' }}</div>{% endif %}
+
+    <label>Extensión:</label>
+    <select name="extension_{{ forloop.counter }}" required>
+        <option value="">-- Seleccionar --</option>
+        <option value="mp4">MP4</option>
+        <option value="avi">AVI</option>
+        <option value="mov">MOV</option>
+        <option value="mkv">MKV</option>
+        <option value="flv">FLV</option>
+        <option value="wmv">WMV</option>
+        <option value="webm">WEBM</option>
+        <option value="mpg">MPG</option>
+        <option value="mpeg">MPEG</option>
+    </select>
+    {% if errors|get_item:forloop.counter|get_item:'extension' %}<div class="error">{{ errors|get_item:forloop.counter|get_item:'extension' }}</div>{% endif %}
+
+    <label>Archivo de Video (máximo 3 MB):</label>
+    <input type="file" name="archivo_{{ forloop.counter }}" accept="video/*" required>
+    {% if errors|get_item:forloop.counter|get_item:'archivo' %}<div class="error">{{ errors|get_item:forloop.counter|get_item:'archivo' }}</div>{% endif %}
+    {% endfor %}
+    
+    <button type="submit" name="guardar">Guardar</button>
+</form>
+{% endblock %}

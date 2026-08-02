@@ -1,0 +1,51 @@
+{% extends "videos_app/base.html" %}
+
+{% block title %}Lista de Videos{% endblock %}
+
+{% block content %}
+<h1>Videos Subidos</h1>
+
+<p> Total de videos: <span>  {{ videos|length }} </span> <br> <br>
+
+<a href="{% url "index" %}"> Regresar a home</a>
+
+<form method="get" style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: end;">
+    <div style="flex: 1; min-width: 220px;">
+        <label for="usuario">Filtrar por nomina:</label>
+        <input type="text" id="usuario" name="usuario" value="{{ usuario_id }}" placeholder="Ej. USER001">
+    </div>
+    <button type="submit">Filtrar</button>
+    <a href="{% url 'lista_videos' %}" style="display: inline-block; padding: 10px 14px; background: #6c757d; color: white; text-decoration: none; border-radius: 4px;">Quitar filtro</a>
+</form>
+
+{% if videos %}
+    {% for video in videos %}
+    <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #ddd;">
+        <h3>{{ video.titulo }}</h3>
+        <p><strong>Usuario:</strong> {{ video.usuario.nombre }} ({{ video.usuario.id }})</p>
+        <p><strong>Archivo:</strong> {{ video.nombre }}</p>
+        <p><strong>Extensión:</strong> {{ video.extension|upper }}</p>
+        <p><strong>Tamaño:</strong> {{ video.tamanio|floatformat:2 }} MB</p>
+
+        <video width="100%" controls preload="metadata">
+            <source src="{{ video.archivo.url }}" type="video/{{ video.extension|lower }}">
+            Tu navegador no soporta la reproducción de video.
+        </video>
+        
+        <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="{{ video.archivo.url }}" target="_blank" style="display: inline-block; padding: 10px 14px; background: #0d6efd; color: white; text-decoration: none; border-radius: 4px;">Ver archivo</a>
+            <a href="{{ video.archivo.url }}" download style="display: inline-block; padding: 10px 14px; background: #198754; color: white; text-decoration: none; border-radius: 4px;">Descargar</a>
+
+            <form method="post" action="{% url 'eliminar_video' video.id %}" onsubmit="return confirm('Seguro que deseas eliminar este video?');" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" style="background: #dc3545; color: white; padding: 10px 14px; border: none; border-radius: 4px; cursor: pointer;">Eliminar</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No hay videos cargados todavía.</p>
+{% endif %}
+
+<a href="/">Ir al formulario</a>
+{% endblock %}
